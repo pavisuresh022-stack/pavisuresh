@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --main-color: #3498db;
+      --bg-gradient: linear-gradient(135deg, #e0f7fa, #ffffff);
+      --text-color: #333;
+      --card-bg: rgba(255,255,255,0.9);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-color);
+      transition: background 0.6s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--main-color);
+      color: white;
+      clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%);
+      transition: background 0.5s;
+    }
+
+    header h1 {
+      font-size: 3em;
+      animation: fadeDown 1s ease;
+    }
+
+    header p {
+      font-size: 1.2em;
+      margin-top: 10px;
+    }
+
+    nav {
+      margin-top: 20px;
+    }
+
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #f1c40f;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      color: var(--main-color);
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+      position: relative;
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: var(--main-color);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      margin: 20px 0;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .skills-list, .projects-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 20px;
+    }
+
+    .skills-list div, .projects-list div {
+      background: var(--main-color);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: bold;
+      transition: transform 0.3s, background 0.4s;
+    }
+
+    .skills-list div:hover, .projects-list div:hover {
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      background: var(--main-color);
+      color: white;
+      padding: 20px;
+      margin-top: 50px;
+      transition: background 0.5s;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Toast message */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--main-color);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      pointer-events: none;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Particle effect */
+    .particle {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      background: var(--main-color);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: floatUp 1s forwards;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-100px) scale(0);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Pavithra S</h1>
+    <p>Creative Student | Developer | Learner</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+      <p>
+        I am a student passionate about technology, problem-solving, and creative design.  
+        My goal is to combine knowledge and innovation to create meaningful solutions.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-list">
+      <div>HTML & CSS</div>
+      <div>JavaScript</div>
+      <div>Python</div>
+      <div>C++</div>
+      <div>React.js</div>
+      <div>UI/UX Design</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-list">
+      <div>Portfolio Website</div>
+      <div>Student Management System</div>
+      <div>Weather App</div>
+      <div>Quiz Application</div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Email: <a href="mailto:student@example.com">pavithra@example.com</a></p>
+      <p>Phone: +91 9876543210</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025  Pavithra | All Rights Reserved</p>
+  </footer>
+
+  <!-- Hidden Toast -->
+  <div class="toast" id="toast">✨ Theme Updated</div>
+
+  <script>
+    const colors = ["#3498db", "#e74c3c", "#27ae60", "#9b59b6", "#f39c12"];
+    const bgs = [
+      "linear-gradient(135deg, #e0f7fa, #ffffff)",
+      "linear-gradient(135deg, #fff3e0, #ffe0b2)",
+      "linear-gradient(135deg, #e8f5e9, #a5d6a7)",
+      "linear-gradient(135deg, #ede7f6, #d1c4e9)",
+      "linear-gradient(135deg, #fce4ec, #f8bbd0)"
+    ];
+
+    let colorIndex = 0;
+    let bgIndex = 0;
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.key === "t") {
+        changeTheme();
+      }
+    });
+
+    document.addEventListener("dblclick", changeTheme);
+
+    function changeTheme() {
+      colorIndex = (colorIndex + 1) % colors.length;
+      bgIndex = (bgIndex + 1) % bgs.length;
+      document.documentElement.style.setProperty("--main-color", colors[colorIndex]);
+      document.documentElement.style.setProperty("--bg-gradient", bgs[bgIndex]);
+      showToast();
+      createParticles();
+    }
+
+    function showToast() {
+      const toast = document.getElementById("toast");
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function createParticles() {
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement("div");
+        particle.classList.add("particle");
+        document.body.appendChild(particle);
+
+        const x = window.innerWidth / 2 + (Math.random() * 200 - 100);
+        const y = window.innerHeight / 2;
+        particle.style.left = x + "px";
+        particle.style.top = y + "px";
+
+        setTimeout(() => particle.remove(), 1000);
+      }
+    }
+  </script>
+
+</body>
+</html>
